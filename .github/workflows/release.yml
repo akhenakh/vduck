@@ -27,7 +27,8 @@ jobs:
             -v "$PWD":/go/src/vduck \
             -w /go/src/vduck \
             -e GITHUB_TOKEN \
-            ghcr.io/goreleaser/goreleaser-cross:v1.26.3 \
+            -e GOTOOLCHAIN=auto \
+            ghcr.io/goreleaser/goreleaser-cross:v1.27.3-4 \
             release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
